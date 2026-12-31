@@ -1,0 +1,103 @@
+{
+  "source_sha256": "8ae554d6a7e87bc2da51eb57b8ccb00a06c2da6b01556c0b5e97cc05c9013f58",
+  "blender": "5.3.1",
+  "materials": {
+    "frame": {
+      "material": "Frame \u2022 factory",
+      "source_objects": 1,
+      "uv_charts": 1193,
+      "image_size": [
+        4096,
+        4096
+      ],
+      "channels": [
+        "color",
+        "finish"
+      ]
+    },
+    "fork": {
+      "material": "Fork \u2022 factory",
+      "source_objects": 1,
+      "uv_charts": 1209,
+      "image_size": [
+        2048,
+        2048
+      ],
+      "channels": [
+        "color"
+      ]
+    },
+    "crank": {
+      "material": "105 \u2022 crank",
+      "source_objects": 1,
+      "uv_charts": 7,
+      "image_size": [
+        1024,
+        1024
+      ],
+      "channels": [
+        "color"
+      ]
+    },
+    "levers": {
+      "material": "105 \u2022 lever",
+      "source_objects": 2,
+      "uv_charts": 25,
+      "image_size": [
+        1024,
+        1024
+      ],
+      "channels": [
+        "color"
+      ]
+    },
+    "derailleur": {
+      "material": "105 \u2022 mech",
+      "source_objects": 1,
+      "uv_charts": 6,
+      "image_size": [
+        1024,
+        1024
+      ],
+      "channels": [
+        "color"
+      ]
+    },
+    "tyres": {
+      "material": "Tyre \u2022 tread",
+      "source_objects": 2,
+      "uv_charts": 425,
+      "image_size": [
+        2048,
+        2048
+      ],
+      "channels": [
+        "normal"
+      ]
+    },
+    "hoods": {
+      "material": "Rubber \u2022 hood",
+      "source_objects": 4,
+      "uv_charts": 58,
+      "image_size": [
+        1024,
+        1024
+      ],
+      "channels": [
+        "normal"
+      ]
+    },
+    "bar-tape": {
+      "material": "Bar tape",
+      "source_objects": 4,
+      "uv_charts": 36,
+      "image_size": [
+        1024,
+        1024
+      ],
+      "channels": [
+        "normal"
+      ]
+    }
+  }
+}

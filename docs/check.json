@@ -1,0 +1,102 @@
+{
+  "revision": "0.2-review",
+  "blender": "5.3.1",
+  "assemblies": {
+    "01 frame": 5,
+    "02 fork": 6,
+    "03 wheel.front": 58,
+    "04 wheel.rear": 58,
+    "05 cockpit": 36,
+    "06 seatpost": 2,
+    "07 saddle": 12,
+    "08 drive": 610,
+    "09 brakes": 116,
+    "10 accessories": 12
+  },
+  "objects": 915,
+  "faces": 364604,
+  "cameras": 9,
+  "packed": [
+    "fade.png",
+    "marks.png"
+  ],
+  "anchors_mm": {
+    "mount.origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mount.frontAxle": [
+      980.0,
+      0.0,
+      0.0
+    ],
+    "mount.headLower": [
+      815.0,
+      0.0,
+      340.0
+    ],
+    "mount.headUpper": [
+      772.0,
+      0.0,
+      467.0
+    ],
+    "mount.seat": [
+      262.0,
+      0.0,
+      415.0
+    ],
+    "mount.rails": [
+      213.0,
+      0.0,
+      559.0
+    ],
+    "mount.bb": [
+      402.0,
+      0.0,
+      -70.0
+    ]
+  },
+  "bounds_mm": [
+    [
+      -340.0,
+      -218.7,
+      -340.0
+    ],
+    [
+      1320.0,
+      218.7,
+      606.79
+    ]
+  ],
+  "shells": {
+    "Frame | Propel S": {
+      "islands": 1,
+      "non_manifold_edges": 0,
+      "inconsistent_winding": 0
+    },
+    "Fork | composite": {
+      "islands": 1,
+      "non_manifold_edges": 0,
+      "inconsistent_winding": 0
+    }
+  },
+  "surface_crossing_pairs": {
+    "Frame | Propel S vs Tyre | rear": 0,
+    "Frame | Propel S vs Tyre | front": 0,
+    "Fork | composite vs Tyre | front": 0,
+    "Frame | Propel S vs Aero rim | rear": 0,
+    "Fork | composite vs Aero rim | front": 0,
+    "Frame | Propel S vs Fork | composite": 0,
+    "Frame | Propel S vs Ring | outer": 0,
+    "Frame | Propel S vs Ring | inner": 0,
+    "Frame | Propel S vs Crank | R": 0,
+    "Frame | Propel S vs Crank | L": 0
+  },
+  "sample_gap_mm": {
+    "Frame | Propel S / tyre x=0": 6.354,
+    "Frame | Propel S / tyre x=980": 35.19,
+    "Fork | composite / tyre x=980": 8.916
+  },
+  "note": "Photo fit only. Crossings count overlapping BVH triangle pairs in selected mesh pairs. Gap samples use the nominal torus and frame/fork vertices. No dynamic or print validation."
+}

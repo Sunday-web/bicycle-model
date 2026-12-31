@@ -1,0 +1,369 @@
+{
+  "sha256": "14d5b2f6d14da60b7b7b57ff1ab8a8339d29ab9a4c58348f5538f61088cebbd4",
+  "source_sha256": "8ae554d6a7e87bc2da51eb57b8ccb00a06c2da6b01556c0b5e97cc05c9013f58",
+  "blender": "5.3.1",
+  "bytes": 29399296,
+  "blender_source_basis": {
+    "X": "forward",
+    "Y": "rider left",
+    "Z": "up"
+  },
+  "gltf_basis": {
+    "X": "rider left",
+    "Y": "up",
+    "Z": "forward"
+  },
+  "units": "m",
+  "primitives": 48,
+  "textures": [
+    {
+      "material": "frame",
+      "channel": "color",
+      "png_size": [
+        4096,
+        4096
+      ],
+      "image_bytes": 1409247
+    },
+    {
+      "material": "frame",
+      "channel": "finish",
+      "png_size": [
+        4096,
+        4096
+      ],
+      "image_bytes": 911452
+    },
+    {
+      "material": "fork",
+      "channel": "color",
+      "png_size": [
+        2048,
+        2048
+      ],
+      "image_bytes": 340621
+    },
+    {
+      "material": "crank",
+      "channel": "color",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "image_bytes": 34897
+    },
+    {
+      "material": "levers",
+      "channel": "color",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "image_bytes": 52777
+    },
+    {
+      "material": "derailleur",
+      "channel": "color",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "image_bytes": 52587
+    },
+    {
+      "material": "tyres",
+      "channel": "normal",
+      "png_size": [
+        2048,
+        2048
+      ],
+      "image_bytes": 1564200
+    },
+    {
+      "material": "hoods",
+      "channel": "normal",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "image_bytes": 466928
+    },
+    {
+      "material": "bar-tape",
+      "channel": "normal",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "image_bytes": 467224
+    }
+  ],
+  "parts": {
+    "drive": {
+      "mount": "mount.bb",
+      "source_objects": 610,
+      "triangles": 86500,
+      "bounds_source_axes_mm": [
+        [
+          -70.4892,
+          -191.0,
+          -237.5448
+        ],
+        [
+          517.8451,
+          191.0,
+          97.5448
+        ]
+      ],
+      "max_bounds_delta_mm": 6.1e-05,
+      "max_vertex_delta_mm": 0.0001
+    },
+    "wheel.front": {
+      "mount": "mount.frontAxle",
+      "source_objects": 58,
+      "triangles": 44836,
+      "bounds_source_axes_mm": [
+        [
+          640.0,
+          -49.9999,
+          -340.0
+        ],
+        [
+          1319.9999,
+          50.0001,
+          340.0
+        ]
+      ],
+      "max_bounds_delta_mm": 0.000126,
+      "max_vertex_delta_mm": 0.000208
+    },
+    "cockpit": {
+      "mount": "mount.headUpper",
+      "source_objects": 36,
+      "triangles": 76884,
+      "bounds_source_axes_mm": [
+        [
+          713.695,
+          -218.6999,
+          402.048
+        ],
+        [
+          1011.9643,
+          218.7001,
+          588.2282
+        ]
+      ],
+      "max_bounds_delta_mm": 0.000122,
+      "max_vertex_delta_mm": 0.000195
+    },
+    "seatpost": {
+      "mount": "mount.seat",
+      "source_objects": 2,
+      "triangles": 1240,
+      "bounds_source_axes_mm": [
+        [
+          183.6862,
+          -18.0,
+          403.2826
+        ],
+        [
+          287.812,
+          18.0,
+          573.7775
+        ]
+      ],
+      "max_bounds_delta_mm": 3.1e-05,
+      "max_vertex_delta_mm": 4.9e-05
+    },
+    "brakes": {
+      "mount": "mount.origin",
+      "source_objects": 116,
+      "triangles": 28032,
+      "bounds_source_axes_mm": [
+        [
+          -70.1134,
+          24.0001,
+          -80.4284
+        ],
+        [
+          1060.0846,
+          76.5,
+          80.4284
+        ]
+      ],
+      "max_bounds_delta_mm": 0.000122,
+      "max_vertex_delta_mm": 0.000276
+    },
+    "saddle": {
+      "mount": "mount.rails",
+      "source_objects": 12,
+      "triangles": 10960,
+      "bounds_source_axes_mm": [
+        [
+          60.0,
+          -73.0625,
+          547.0001
+        ],
+        [
+          320.0,
+          73.0625,
+          606.7938
+        ]
+      ],
+      "max_bounds_delta_mm": 3.1e-05,
+      "max_vertex_delta_mm": 5.2e-05
+    },
+    "accessories": {
+      "mount": "mount.origin",
+      "source_objects": 12,
+      "triangles": 6448,
+      "bounds_source_axes_mm": [
+        [
+          359.9054,
+          -40.118,
+          38.396
+        ],
+        [
+          559.6227,
+          40.1181,
+          203.5069
+        ]
+      ],
+      "max_bounds_delta_mm": 6.1e-05,
+      "max_vertex_delta_mm": 9.5e-05
+    },
+    "fork": {
+      "mount": "mount.headLower",
+      "source_objects": 6,
+      "triangles": 96458,
+      "bounds_source_axes_mm": [
+        [
+          781.5606,
+          -65.9999,
+          -13.7908
+        ],
+        [
+          997.496,
+          66.0001,
+          350.9694
+        ]
+      ],
+      "max_bounds_delta_mm": 0.00013,
+      "max_vertex_delta_mm": 0.000179
+    },
+    "frame": {
+      "mount": "mount.origin",
+      "source_objects": 5,
+      "triangles": 221512,
+      "bounds_source_axes_mm": [
+        [
+          -13.1506,
+          -86.7,
+          -106.3197
+        ],
+        [
+          848.4142,
+          86.7,
+          476.5079
+        ]
+      ],
+      "max_bounds_delta_mm": 6.1e-05,
+      "max_vertex_delta_mm": 0.000126
+    },
+    "wheel.rear": {
+      "mount": "mount.origin",
+      "source_objects": 58,
+      "triangles": 44836,
+      "bounds_source_axes_mm": [
+        [
+          -340.0,
+          -71.0,
+          -340.0
+        ],
+        [
+          340.0,
+          71.0,
+          340.0
+        ]
+      ],
+      "max_bounds_delta_mm": 3.1e-05,
+      "max_vertex_delta_mm": 5.3e-05
+    }
+  },
+  "mounts_gltf_mm": {
+    "mount.bb": [
+      0.0001,
+      -70.0,
+      402.0
+    ],
+    "mount.frontAxle": [
+      0.0002,
+      0.0,
+      980.0
+    ],
+    "mount.rails": [
+      0.0,
+      559.0,
+      213.0
+    ],
+    "mount.origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mount.headUpper": [
+      0.0002,
+      467.0,
+      772.0
+    ],
+    "mount.headLower": [
+      0.0002,
+      340.0,
+      815.0
+    ],
+    "mount.seat": [
+      0.0001,
+      415.0,
+      262.0
+    ]
+  },
+  "size_source_axes_mm": [
+    1659.9998,
+    437.4,
+    946.7938
+  ],
+  "triangles": 617706,
+  "mesh_nodes": 10,
+  "render_comparison": {
+    "01-drive": {
+      "mean_rgb_8bit_delta": 0.123,
+      "violet_pixels": 27594,
+      "violet_mean_rgb_8bit_delta": 0.272
+    },
+    "03-disc": {
+      "mean_rgb_8bit_delta": 0.096,
+      "violet_pixels": 33506,
+      "violet_mean_rgb_8bit_delta": 0.23
+    },
+    "04-overhead": {
+      "mean_rgb_8bit_delta": 0.104,
+      "violet_pixels": 11401,
+      "violet_mean_rgb_8bit_delta": 0.425
+    },
+    "06-transmission": {
+      "mean_rgb_8bit_delta": 0.294,
+      "violet_pixels": 27413,
+      "violet_mean_rgb_8bit_delta": 0.35
+    },
+    "08-paint": {
+      "mean_rgb_8bit_delta": 0.207,
+      "violet_pixels": 56907,
+      "violet_mean_rgb_8bit_delta": 0.251
+    },
+    "09-junction": {
+      "mean_rgb_8bit_delta": 0.152,
+      "violet_pixels": 263663,
+      "violet_mean_rgb_8bit_delta": 0.159
+    }
+  }
+}

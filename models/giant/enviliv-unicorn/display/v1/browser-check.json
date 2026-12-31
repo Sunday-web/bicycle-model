@@ -1,0 +1,27 @@
+{
+  "browser": "Chrome 159.0.8154.113",
+  "loader": "Three.js GLTFLoader",
+  "sha256": "6a5cdcee8b8f7063b9462a6bbc1ce82b1ee4a832699d1d7621bfccedde98a405",
+  "checks": [
+    {
+      "kind": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "matchedGlb": true,
+      "views": 4,
+      "errors": []
+    },
+    {
+      "kind": "mobile-emulation",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "matchedGlb": true,
+      "views": 4,
+      "errors": []
+    }
+  ]
+}

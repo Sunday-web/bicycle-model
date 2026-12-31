@@ -1,0 +1,89 @@
+{
+  "blender": "5.3.1",
+  "glb_sha256": "0de1fedb4cfaf3da6e70b776bc037a157043fcf448077e0e026a11c309c5c460",
+  "glb_bike_length_mm": 190.0006,
+  "glb_mesh_parts": 8,
+  "glb_mounts": 7,
+  "stl": {
+    "cockpit": {
+      "triangles": 64000,
+      "xyz_mm": [
+        34.4804,
+        50.3002,
+        21.6334
+      ],
+      "volume_mm3": 2242.783,
+      "sha256": "2b26255b0ec7367bbd7f674418e45477444873c4392d14f8ea79080c51df2d9f"
+    },
+    "saddle-seatpost": {
+      "triangles": 38000,
+      "xyz_mm": [
+        30.2464,
+        17.2145,
+        25.6017
+      ],
+      "volume_mm3": 1176.514,
+      "sha256": "f519bdea503449dbc9d9993bb96895eeefe66244d5da5c3b6b829edb17f0496b"
+    },
+    "frame": {
+      "triangles": 141550,
+      "xyz_mm": [
+        119.9102,
+        82.1789,
+        39.2301
+      ],
+      "volume_mm3": 8687.107,
+      "sha256": "b25b71914ca1ba6bd6983e0433cdea6a8e7cafbd65dbec9b33b01b47856a853b"
+    },
+    "front-wheel": {
+      "triangles": 70292,
+      "xyz_mm": [
+        77.8313,
+        77.8313,
+        8.6
+      ],
+      "volume_mm3": 6434.749,
+      "sha256": "876123be4a920bd2a2e16ad5d13b6d3086da292af2380c12463a30f222eeeba5"
+    },
+    "rear-wheel": {
+      "triangles": 70340,
+      "xyz_mm": [
+        77.8313,
+        77.8313,
+        13.1013
+      ],
+      "volume_mm3": 6587.437,
+      "sha256": "097358a607e92e931f177ef2143dc6c2193a694fecd13db1e4b6f5d5d76d42c7"
+    },
+    "front-axle": {
+      "triangles": 476,
+      "xyz_mm": [
+        4.24,
+        4.24,
+        17.26
+      ],
+      "volume_mm3": 75.264,
+      "sha256": "c5c53190da1e9b360e0343b54eaadd4b7d885503bd4eecc9c7c2424287f86fb1"
+    },
+    "rear-axle": {
+      "triangles": 476,
+      "xyz_mm": [
+        4.24,
+        4.24,
+        21.9
+      ],
+      "volume_mm3": 93.173,
+      "sha256": "4c7f27593acefde63f06e1bef44b991ff60339757abe786f819570facee10ef0"
+    },
+    "base": {
+      "triangles": 288,
+      "xyz_mm": [
+        170.0,
+        36.0,
+        7.3
+      ],
+      "volume_mm3": 28270.415,
+      "sha256": "95698755b4fae85631e40795e84752d9990ebe2b27dfa0c090d86b426f17c78e"
+    }
+  }
+}

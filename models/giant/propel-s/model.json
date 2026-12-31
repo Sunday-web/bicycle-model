@@ -1,0 +1,31 @@
+{
+  "id":"giant.propel.s.photo01",
+  "revision":"0.2-review",
+  "brand":"GIANT","family":"PROPEL","year":null,"size":"S","trim":null,
+  "units":"mm","basis":{"origin":"rear axle","X":"forward","Y":"rider left","Z":"up"},
+  "scaleStatus":"photo estimate",
+  "parameters":{
+    "wheelbase":980,"wheelRadius":340,"tyreRadius":14,"rimDepth":46,
+    "spokes":[24,24],"bb":[402,0,-70],"seat":[262,0,415],
+    "headLower":[815,0,340],"headUpper":[772,0,467],
+    "crankLength":170,"crankAngle":65,"barWidth":400,"stemLength":95,
+    "saddleTop":[187,0,598],"rings":[50,34],"cassette":[34,30,27,24,21,19,17,15,14,13,12,11]
+  },
+  "source":"source/Propel-S.blend","thumbnail":"../../../previews/01-drive.png",
+  "assets":{"display":"display/v1/Propel-S-display-v1.glb","print":"print/v1/Propel-S-print-v1.glb"},"defaultPaint":"factory",
+  "paints":{"factory":"paint/factory/paint.json"},
+  "components":[
+    {"id":"frame","mount":"origin","interface":"frame-specific"},
+    {"id":"fork","mount":"headLower","interface":"steerer"},
+    {"id":"wheel.front","mount":"frontAxle","interface":"frontAxle"},
+    {"id":"wheel.rear","mount":"origin","interface":"rearAxle"},
+    {"id":"cockpit","mount":"headUpper","interface":"steerer"},
+    {"id":"seatpost","mount":"seat","interface":"aeroProfile"},
+    {"id":"saddle","mount":"rails","interface":"rails"},
+    {"id":"drive","mount":"bb","interface":"bottomBracket"},
+    {"id":"brakes","mount":"origin","interface":"disc"},
+    {"id":"accessories","mount":"origin","interface":"cageBosses"}
+  ],
+  "interfaces":{"frontAxle":{"width":100,"diameter":12,"verified":false},"rearAxle":{"width":142,"diameter":12,"verified":false},"steerer":null,"aeroProfile":null,"rails":null,"bottomBracket":null,"disc":null,"cageBosses":null},
+  "compatibility":{"ifUnknown":"require_measurement","rules":[]}
+}

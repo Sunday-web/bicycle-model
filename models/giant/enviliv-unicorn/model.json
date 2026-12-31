@@ -1,0 +1,37 @@
+{
+  "id": "giant.liv.enviliv.unicorn",
+  "brand": "Liv",
+  "family": "EnviLiv",
+  "nickname": "独角兽",
+  "year": null, "size": null, "trim": null,
+  "revision": "1.0-display",
+  "units": "mm",
+  "basis": {"origin":"rear axle","X":"forward","Y":"rider left","Z":"up"},
+  "scaleStatus": "photo estimate",
+  "parameters": {
+    "wheelbase": 974, "wheelRadius": 340, "tyreRadius": 14, "rimDepth": 48,
+    "spokes": [24,24], "bb": [401,0,-70], "seat": [284,0,361],
+    "headLower": [797,0,333], "headUpper": [757,0,433],
+    "crankLength": 165, "crankAngle": 0, "barWidth": 380, "stemLength": 85,
+    "saddleTop": [189,0,639], "rings":[50,34], "cassette":[34,30,27,24,21,19,17,15,14,13,12,11]
+  },
+  "source": "source/EnviLiv-Unicorn.blend",
+  "thumbnail": "display/v1/preview/01-drive.png",
+  "assets": {"display":"display/v1/EnviLiv-Unicorn.glb","print":null},
+  "defaultPaint": "factory",
+  "paints": {"factory":"paint/factory/paint.json"},
+  "components": [
+    {"id":"frame","mount":"origin","interface":"frame-specific"},
+    {"id":"fork","mount":"headLower","interface":"steerer"},
+    {"id":"wheel.front","mount":"frontAxle","interface":"frontAxle"},
+    {"id":"wheel.rear","mount":"origin","interface":"rearAxle"},
+    {"id":"cockpit","mount":"headUpper","interface":"steerer"},
+    {"id":"seatpost","mount":"seat","interface":"aeroProfile"},
+    {"id":"saddle","mount":"rails","interface":"rails"},
+    {"id":"drive","mount":"bb","interface":"bottomBracket"},
+    {"id":"brakes","mount":"origin","interface":"disc"},
+    {"id":"accessories","mount":"origin","interface":"cageBosses"}
+  ],
+  "interfaces":{"frame-specific":null,"frontAxle":null,"rearAxle":null,"steerer":null,"aeroProfile":null,"rails":null,"bottomBracket":null,"disc":null,"cageBosses":null},
+  "compatibility":{"ifUnknown":"require_measurement","rules":[]}
+}

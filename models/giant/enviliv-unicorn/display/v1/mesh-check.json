@@ -1,0 +1,102 @@
+{
+  "revision": "1.0-display",
+  "blender": "5.3.1",
+  "assemblies": {
+    "01 frame": 5,
+    "02 fork": 7,
+    "03 wheel.front": 58,
+    "04 wheel.rear": 58,
+    "05 cockpit": 32,
+    "06 seatpost": 2,
+    "07 saddle": 12,
+    "08 drive": 570,
+    "09 brakes": 116,
+    "10 accessories": 12
+  },
+  "objects": 872,
+  "faces": 172790,
+  "cameras": 7,
+  "packed": [
+    "artwork.png",
+    "finish.png"
+  ],
+  "anchors_mm": {
+    "mount.origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mount.frontAxle": [
+      974.0,
+      0.0,
+      0.0
+    ],
+    "mount.headLower": [
+      797.0,
+      0.0,
+      333.0
+    ],
+    "mount.headUpper": [
+      757.0,
+      0.0,
+      433.0
+    ],
+    "mount.seat": [
+      284.0,
+      0.0,
+      361.0
+    ],
+    "mount.rails": [
+      219.0,
+      0.0,
+      600.0
+    ],
+    "mount.bb": [
+      401.0,
+      0.0,
+      -70.0
+    ]
+  },
+  "bounds_mm": [
+    [
+      -340.0,
+      -208.7,
+      -340.0
+    ],
+    [
+      1314.0,
+      208.7,
+      647.79
+    ]
+  ],
+  "shells": {
+    "Frame | EnviLiv": {
+      "islands": 1,
+      "non_manifold_edges": 0,
+      "inconsistent_winding": 0
+    },
+    "Fork | EnviLiv": {
+      "islands": 1,
+      "non_manifold_edges": 0,
+      "inconsistent_winding": 0
+    }
+  },
+  "surface_crossing_pairs": {
+    "Frame | EnviLiv vs Tyre | rear": 0,
+    "Frame | EnviLiv vs Tyre | front": 0,
+    "Fork | EnviLiv vs Tyre | front": 0,
+    "Frame | EnviLiv vs Aero rim | rear": 0,
+    "Fork | EnviLiv vs Aero rim | front": 0,
+    "Frame | EnviLiv vs Fork | EnviLiv": 0,
+    "Frame | EnviLiv vs Ring | outer": 0,
+    "Frame | EnviLiv vs Ring | inner": 0,
+    "Frame | EnviLiv vs Crank | R": 0,
+    "Frame | EnviLiv vs Crank | L": 0
+  },
+  "sample_gap_mm": {
+    "Frame | EnviLiv / tyre x=0": 7.715,
+    "Frame | EnviLiv / tyre x=974": 25.848,
+    "Fork | EnviLiv / tyre x=974": 8.843
+  },
+  "note": "Photo fit only. Crossings count overlapping BVH triangle pairs in selected mesh pairs. Gap samples use the nominal torus and frame/fork vertices. No dynamic or print validation."
+}

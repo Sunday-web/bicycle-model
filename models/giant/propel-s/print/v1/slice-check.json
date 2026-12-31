@@ -1,0 +1,217 @@
+{
+  "slicer": "PrusaSlicer-2.9.8 based on Slic3r (with GUI support)",
+  "cli_settings": [
+    "--nozzle-diameter",
+    "0.4",
+    "--filament-diameter",
+    "1.75",
+    "--layer-height",
+    "0.16",
+    "--first-layer-height",
+    "0.20",
+    "--perimeters",
+    "3",
+    "--fill-density",
+    "15%",
+    "--bed-shape",
+    "0x0,220x0,220x220,0x220",
+    "--center",
+    "110,110",
+    "--gcode-flavor",
+    "marlin",
+    "--use-relative-e-distances",
+    "--layer-gcode",
+    "G92 E0",
+    "--extrusion-width",
+    "0.45",
+    "--gcode-comments",
+    "--start-gcode",
+    "",
+    "--end-gcode",
+    ""
+  ],
+  "parts": {
+    "cockpit": {
+      "part_settings": [
+        "--brim-width",
+        "3",
+        "--support-material",
+        "--support-material-threshold",
+        "35",
+        "--support-material-contact-distance",
+        "0.20"
+      ],
+      "stl_sha256": "2b26255b0ec7367bbd7f674418e45477444873c4392d14f8ea79080c51df2d9f",
+      "gcode_bytes": 2975336,
+      "model_layers_with_extrusion": 135,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 408,
+        "Support material interface": 5809,
+        "Support material": 8221,
+        "Perimeter": 20296,
+        "External perimeter": 13008,
+        "Overhang perimeter": 738,
+        "Solid infill": 9980,
+        "Bridge infill": 234,
+        "Internal infill": 823,
+        "Top solid infill": 70
+      }
+    },
+    "saddle-seatpost": {
+      "part_settings": [
+        "--brim-width",
+        "3",
+        "--support-material",
+        "--support-material-threshold",
+        "35",
+        "--support-material-contact-distance",
+        "0.20"
+      ],
+      "stl_sha256": "f519bdea503449dbc9d9993bb96895eeefe66244d5da5c3b6b829edb17f0496b",
+      "gcode_bytes": 1578162,
+      "model_layers_with_extrusion": 160,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 168,
+        "Support material interface": 3251,
+        "Support material": 5046,
+        "External perimeter": 5955,
+        "Overhang perimeter": 826,
+        "Perimeter": 10684,
+        "Solid infill": 4046,
+        "Bridge infill": 224,
+        "Internal infill": 303,
+        "Top solid infill": 122
+      }
+    },
+    "frame": {
+      "part_settings": [
+        "--brim-width",
+        "3",
+        "--support-material",
+        "--support-material-threshold",
+        "35",
+        "--support-material-contact-distance",
+        "0.20"
+      ],
+      "stl_sha256": "b25b71914ca1ba6bd6983e0433cdea6a8e7cafbd65dbec9b33b01b47856a853b",
+      "gcode_bytes": 9184298,
+      "model_layers_with_extrusion": 245,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 171,
+        "Support material": 47689,
+        "Perimeter": 36790,
+        "External perimeter": 20128,
+        "Support material interface": 41108,
+        "Overhang perimeter": 4349,
+        "Solid infill": 18408,
+        "Bridge infill": 1183,
+        "Top solid infill": 869,
+        "Internal infill": 2771
+      }
+    },
+    "front-wheel": {
+      "part_settings": [
+        "--brim-width",
+        "3",
+        "--support-material",
+        "--support-material-threshold",
+        "35",
+        "--support-material-contact-distance",
+        "0.20"
+      ],
+      "stl_sha256": "876123be4a920bd2a2e16ad5d13b6d3086da292af2380c12463a30f222eeeba5",
+      "gcode_bytes": 3190899,
+      "model_layers_with_extrusion": 54,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 318,
+        "Support material": 4974,
+        "Perimeter": 24694,
+        "External perimeter": 11836,
+        "Support material interface": 11510,
+        "Overhang perimeter": 1520,
+        "Bridge infill": 1397,
+        "Solid infill": 7427,
+        "Internal infill": 1965,
+        "Top solid infill": 704
+      },
+      "max_sectors_extruded_in_one_layer": 12,
+      "sectors_extruded": 12
+    },
+    "rear-wheel": {
+      "part_settings": [
+        "--brim-width",
+        "3",
+        "--support-material",
+        "--support-material-threshold",
+        "35",
+        "--support-material-contact-distance",
+        "0.20"
+      ],
+      "stl_sha256": "097358a607e92e931f177ef2143dc6c2193a694fecd13db1e4b6f5d5d76d42c7",
+      "gcode_bytes": 3746480,
+      "model_layers_with_extrusion": 82,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 306,
+        "Support material": 8841,
+        "Perimeter": 27419,
+        "External perimeter": 13670,
+        "Support material interface": 13541,
+        "Overhang perimeter": 1559,
+        "Bridge infill": 1401,
+        "Solid infill": 7798,
+        "Internal infill": 1934,
+        "Top solid infill": 702
+      },
+      "max_sectors_extruded_in_one_layer": 12,
+      "sectors_extruded": 12
+    },
+    "front-axle": {
+      "part_settings": [
+        "--brim-width",
+        "2"
+      ],
+      "stl_sha256": "c5c53190da1e9b360e0343b54eaadd4b7d885503bd4eecc9c7c2424287f86fb1",
+      "gcode_bytes": 193444,
+      "model_layers_with_extrusion": 108,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 167,
+        "Perimeter": 1529,
+        "External perimeter": 1825,
+        "Solid infill": 118
+      }
+    },
+    "rear-axle": {
+      "part_settings": [
+        "--brim-width",
+        "2"
+      ],
+      "stl_sha256": "4c7f27593acefde63f06e1bef44b991ff60339757abe786f819570facee10ef0",
+      "gcode_bytes": 240697,
+      "model_layers_with_extrusion": 137,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 170,
+        "Perimeter": 1944,
+        "External perimeter": 2331,
+        "Solid infill": 115
+      }
+    },
+    "base": {
+      "part_settings": [
+        "--brim-width",
+        "0"
+      ],
+      "stl_sha256": "95698755b4fae85631e40795e84752d9990ebe2b27dfa0c090d86b426f17c78e",
+      "gcode_bytes": 606111,
+      "model_layers_with_extrusion": 45,
+      "extruding_moves_by_role": {
+        "Skirt/Brim": 54,
+        "Perimeter": 3372,
+        "External perimeter": 1694,
+        "Solid infill": 3773,
+        "Internal infill": 2475,
+        "Bridge infill": 422,
+        "Top solid infill": 1633
+      }
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "source_sha256": "8ae554d6a7e87bc2da51eb57b8ccb00a06c2da6b01556c0b5e97cc05c9013f58",
+  "scale": 0.1144578313253012,
+  "parts": {
+    "cockpit": {
+      "triangles": 64000,
+      "solid_volume_mm3": 2242.782,
+      "print_xyz_mm": [
+        34.4804,
+        50.3002,
+        21.6334
+      ],
+      "supports": true
+    },
+    "saddle-seatpost": {
+      "triangles": 38000,
+      "solid_volume_mm3": 1176.515,
+      "print_xyz_mm": [
+        30.2464,
+        17.2145,
+        25.6017
+      ],
+      "supports": true
+    },
+    "frame": {
+      "triangles": 141550,
+      "solid_volume_mm3": 8687.097,
+      "print_xyz_mm": [
+        119.9102,
+        82.1789,
+        39.2301
+      ],
+      "supports": true
+    },
+    "front-wheel": {
+      "triangles": 70292,
+      "solid_volume_mm3": 6434.744,
+      "print_xyz_mm": [
+        77.8313,
+        77.8313,
+        8.6
+      ],
+      "supports": true
+    },
+    "rear-wheel": {
+      "triangles": 70340,
+      "solid_volume_mm3": 6587.432,
+      "print_xyz_mm": [
+        77.8313,
+        77.8313,
+        13.1013
+      ],
+      "supports": true
+    },
+    "front-axle": {
+      "triangles": 476,
+      "solid_volume_mm3": 75.264,
+      "print_xyz_mm": [
+        4.24,
+        4.24,
+        17.26
+      ],
+      "supports": false
+    },
+    "rear-axle": {
+      "triangles": 476,
+      "solid_volume_mm3": 93.173,
+      "print_xyz_mm": [
+        4.24,
+        4.24,
+        21.9
+      ],
+      "supports": false
+    },
+    "base": {
+      "triangles": 288,
+      "solid_volume_mm3": 28270.417,
+      "print_xyz_mm": [
+        170.0,
+        36.0,
+        7.3
+      ],
+      "supports": false
+    }
+  },
+  "surface_intersections": {
+    "cockpit/saddle-seatpost": 0,
+    "cockpit/frame": 0,
+    "cockpit/front-wheel": 0,
+    "cockpit/rear-wheel": 0,
+    "cockpit/front-axle": 0,
+    "cockpit/rear-axle": 0,
+    "cockpit/base": 0,
+    "saddle-seatpost/frame": 0,
+    "saddle-seatpost/front-wheel": 0,
+    "saddle-seatpost/rear-wheel": 0,
+    "saddle-seatpost/front-axle": 0,
+    "saddle-seatpost/rear-axle": 0,
+    "saddle-seatpost/base": 0,
+    "frame/front-wheel": 0,
+    "frame/rear-wheel": 0,
+    "frame/front-axle": 0,
+    "frame/rear-axle": 0,
+    "frame/base": 0,
+    "front-wheel/rear-wheel": 0,
+    "front-wheel/front-axle": 0,
+    "front-wheel/rear-axle": 0,
+    "front-wheel/base": 0,
+    "rear-wheel/front-axle": 0,
+    "rear-wheel/rear-axle": 0,
+    "rear-wheel/base": 0,
+    "front-axle/rear-axle": 0,
+    "front-axle/base": 0,
+    "rear-axle/base": 0
+  },
+  "insertion_tests": {
+    "front-wheel from below": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78,
+        80
+      ],
+      "intersections": {}
+    },
+    "rear-wheel from below": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78,
+        80
+      ],
+      "intersections": {}
+    },
+    "front-axle from drive side": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "intersections": {}
+    },
+    "rear-axle from drive side": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "intersections": {}
+    },
+    "cockpit along steerer": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "intersections": {}
+    },
+    "saddle along seat tube": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "intersections": {}
+    },
+    "bike lowered into base": {
+      "distances_mm": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        2.5,
+        3,
+        4,
+        5
+      ],
+      "intersections": {}
+    }
+  },
+  "sampled_solid_lateral_thickness_mm": {
+    "front-wheel min of 12 spokes": 2.028,
+    "rear-wheel min of 12 spokes": 2.028,
+    "rear upper stay": 1.47,
+    "rear lower stay": 2.225,
+    "front fork blade": 2.338
+  },
+  "nominal_assembly_dimensions_mm": {
+    "wheelbase": 112.1687,
+    "axle_holes_diameter": 2.76,
+    "axle_pin_diameter": 2.22,
+    "cockpit_socket_pin_diameters": [
+      3.28,
+      2.76
+    ],
+    "seatpost_socket_pin_diameters": [
+      2.76,
+      2.24
+    ],
+    "base_channel_width": 4.3,
+    "tire_max_width": 3.3
+  },
+  "bike_xyz_mm": [
+    190.0,
+    50.3002,
+    108.6181
+  ]
+}

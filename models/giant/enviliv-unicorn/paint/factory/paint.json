@@ -1,0 +1,22 @@
+{
+  "id":"factory", "name":"独角兽 · 珍珠白与拉丝银",
+  "colors":{"frame":"#f0f2f7","fork":"#f0f2f7","silver":"#878d9b","gold":"#ecb53c",
+            "rim":"#25272e","post":"#2c2e34","tyre":"#13141a","105":"#17191f"},
+  "finish":{"frame":[0.13,0.23],"fork":[0.13,0.23],"rim":[0.26,0.35],"post":[0.12,0.4],"tyre":[0.0,0.59],
+            "silver":[0.86,0.24],"gold":[0.63,0.31],"105":[0.43,0.26],"clearcoat":0.53},
+  "textures":{"color":"artwork.png","metallicRoughness":"finish.png","layout":"atlas.json","vectors":"liv.json"},
+  "decals":[
+    {"part":"frame","mark":"Liv","plane":"side","center":[628,199],"size":[150,48],"angle":50.65,"opposite":"reverse"},
+    {"part":"frame","mark":"head","plane":"front","center":[0,381],"size":[34,43],"angle":0},
+    {"part":"frame","mark":"ENVILIV","plane":"side","center":[646,397],"size":[58,7.6],"angle":8.2,"opposite":"reverse"},
+    {"part":"frame","mark":"gold","plane":"side","center":[186,-39.2],"size":[281,11],"angle":-10.2,"opposite":"mirror"},
+    {"part":"frame","mark":"UCI","plane":"side","center":[305,285],"size":[12,25],"angle":15.2},
+    {"part":"rim","mark":"SLR2","plane":"radial","center":[0,291],"size":[84,16],"angle":0,"opposite":"reverse"},
+    {"part":"rim","mark":"rimTag","plane":"radial","center":[0,-291],"size":[42,23],"angle":180,"opposite":"reverse"},
+    {"part":"tyre","mark":"COURSE","plane":"radial","center":[0,324],"size":[128,7],"angle":0,"opposite":"reverse"},
+    {"part":"crank","mark":"105","plane":"side","center":[479,-70],"size":[52,10],"angle":0},
+    {"part":"crank","mark":"warning","plane":"side","center":[516,-70],"size":[16,11],"angle":0},
+    {"part":"drive","mark":"105","plane":"side","center":[8,-51],"size":[27,6],"angle":3},
+    {"part":"lever","mark":"105","plane":"side","center":[0,0],"size":[33,8],"angle":-98,"opposite":"repeat"}
+  ]
+}
