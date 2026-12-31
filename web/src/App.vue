@@ -1,11 +1,16 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch, nextTick } from 'vue'
 import {
   ArrowDownToLine, Bike, Box, ChevronDown, CircleAlert, Hand, Layers3, LoaderCircle,
-  Maximize, Minimize, Minus, Mouse, Orbit, Plus, RotateCcw,
+  FolderHeart, Palette, SlidersHorizontal, SplitSquareHorizontal, Maximize, Minimize, Minus, Mouse, Orbit, Plus, RotateCcw,
 } from 'lucide-vue-next'
 import { brands, defaultModel, models } from './models.js'
 import { createViewer, defaultView } from './viewer.js'
+
+import { createStudio } from './paint/studio.js'
+import { parts, preview } from './paint/schemes.js'
+import PaintEditor from './paint/PaintEditor.vue'
+import SchemeManager from './paint/SchemeManager.vue'
 
 const views = [
   { id: 'quarter', label: '前斜视' },
@@ -29,6 +34,62 @@ const error = ref('')
 const canMove = computed(() => state.value === 'ready')
 const loadingLabel = computed(() => progress.value === 100 ? '正在处理模型…' : `正在加载${selected.value.label}…`)
 let viewer
+// 每款车的草稿只在当前会话内留存，打印版不挂载漆面编辑器。
+const sessions = new Map()
+const studio = computed(() => {
+  if (selected.value.id !== 'display') return null
+  const id = model.value.id
+  if (!sessions.has(id)) sessions.set(id, createStudio(id))
+  return sessions.get(id)
+})
+const tab = ref('view')
+const tabs = [
+  { id:'view', name:'预览', icon:SlidersHorizontal },
+  { id:'paint', name:'自定义涂装', icon:Palette },
+  { id:'library', name:'我的方案', icon:FolderHeart },
+]
+const compare = ref(false)
+const isCustom = computed(() => studio.value && !studio.value.stock)
+function repaint() {
+  const s = studio.value
+  if (canMove.value && s) viewer?.applyPaint(compare.value ? s.styles[0].paint : s.paint)
+}
+watch(() => studio.value?.paint, () => {
+  compare.value = false
+  repaint()
+})
+watch(compare, repaint)
+function setTab(id) {
+  tab.value = id
+  compare.value = false
+  if (id !== 'view' && window.matchMedia('(max-width:810px)').matches) {
+    nextTick(() => stage.value?.scrollIntoView({ block:'start' }))
+  }
+}
+
+const placing = computed(() => tab.value === 'paint' && studio.value?.tool === 'decal' &&
+  studio.value.current.decal && !compare.value && canMove.value)
+let start
+const miss = ref(false)
+let missTimer
+function beginPlace(event) {
+  start = placing.value && event.isPrimary && event.button === 0 ? event : null
+}
+function place(event) {
+  const from = start
+  start = null
+  if (!from || !placing.value || from.pointerId !== event.pointerId ||
+      Math.hypot(from.clientX - event.clientX, from.clientY - event.clientY) > 4) return
+  const s = studio.value
+  const point = viewer.pickPaint(s.part, event.clientX, event.clientY)
+  clearTimeout(missTimer)
+  miss.value = !point
+  if (!point) {
+    missTimer = setTimeout(() => { miss.value = false }, 1800)
+    return
+  }
+  s.edit({ decal: { ...s.current.decal, ...point } })
+}
 
 function setAutoRotate(on) {
   rotating.value = on
@@ -73,6 +134,8 @@ function chooseModel(id) {
 
 async function chooseVersion(option) {
   selected.value = option
+  compare.value = false
+  if (!studio.value) tab.value = 'view'
   document.title = `${model.value.brand} ${model.value.label} · ${option.label} · 3D 模型预览`
   setAutoRotate(false)
   activeView.value = defaultView
@@ -84,10 +147,11 @@ async function chooseVersion(option) {
   try {
     const loaded = await viewer.load(option.url, (value) => {
       if (selected.value === option) progress.value = value
-    })
+    }, studio.value?.profile)
     if (!loaded || selected.value !== option) return
     loadedModelId.value = model.value.id
     state.value = 'ready'
+    repaint()
   } catch {
     if (selected.value !== option) return
     state.value = 'error'
@@ -140,6 +204,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('fullscreenchange', syncFullscreen)
   window.removeEventListener('keydown', onKey)
   setExpanded(false)
+  clearTimeout(missTimer)
   viewer?.dispose()
 })
 </script>
@@ -149,17 +214,18 @@ onBeforeUnmount(() => {
     <div class="shell topbar-inner">
       <div class="wordmark">
         <span class="wordmark-icon"><Bike :size="22" aria-hidden="true" /></span>
-        <span>公路车模型预览</span>
+        <span>公路车涂装工作室</span><small>V2.0</small>
       </div>
       <a
         v-if="selected.url"
         class="download"
         :href="selected.url"
         :download="selected.file"
-        :aria-label="`下载${selected.label} GLB`"
+        :aria-label="isCustom ? '下载原版 GLB，不含自定义涂装' : `下载${selected.label} GLB`"
+        :title="isCustom ? 'GLB 为原车模型，自定义涂装请导出 JSON' : selected.file"
       >
         <ArrowDownToLine :size="17" aria-hidden="true" />
-        <span>下载 GLB</span>
+        <span>{{ isCustom ? '原版 GLB' : '下载 GLB' }}</span>
       </a>
     </div>
   </header>
@@ -192,11 +258,13 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="workbench">
+    <div class="workbench" :class="{ editing: tab !== 'view' }">
       <section class="viewer-card" aria-label="3D 模型预览">
         <div ref="stage" class="stage" :class="{ expanded }" :data-state="state">
           <img v-if="showPoster && model.poster" :key="model.id" class="poster" :src="model.poster" alt="" fetchpriority="high">
-          <div ref="surface" class="surface" :class="{ concealed: showPoster, dimmed: state !== 'ready' }"></div>
+          <div ref="surface" class="surface" :class="{ concealed: showPoster, dimmed: state !== 'ready', placing }"
+            @pointerdown.capture="beginPlace" @pointerup.capture="place" @pointercancel="start = null"></div>
+          <div v-if="placing && miss" class="pick-hint" role="status">请点在{{ parts[studio.part] }}漆面上</div>
 
           <div v-if="state !== 'ready'" class="stage-message" role="status">
             <template v-if="state === 'loading'">
@@ -211,6 +279,9 @@ onBeforeUnmount(() => {
             </template>
           </div>
 
+          <button v-if="isCustom && canMove" type="button" class="compare" :aria-pressed="compare" @click="compare = !compare">
+            <SplitSquareHorizontal :size="16" />{{ compare ? '返回我的涂装' : '对比原车' }}
+          </button>
           <button
             class="stage-tool fullscreen"
             type="button"
@@ -233,61 +304,87 @@ onBeforeUnmount(() => {
         <div class="viewer-caption">
           <span class="mouse-hint"><Mouse :size="16" aria-hidden="true" />拖动旋转 <i></i> 滚轮缩放 <i></i> 右键平移</span>
           <span class="touch-hint"><Hand :size="16" aria-hidden="true" />单指旋转 <i></i> 双指捏合缩放 <i></i> 双指拖动平移</span>
-          <span class="active-version"><span aria-hidden="true"></span>{{ selected.label }}</span>
+          <span class="active-version"><span aria-hidden="true"></span>{{ compare ? '原车' : isCustom ? studio.title : selected.label }}</span>
+        </div>
+        <div class="paint-presets" v-if="studio" role="group" aria-label="涂装预设">
+          <button v-for="item in studio.styles" :key="item.name" type="button"
+            :aria-pressed="studio.preset === item.name" :disabled="!canMove"
+            @click="studio.use(item.paint,item.name); compare = false">
+            <i :style="{ background:preview(item.paint.frame,'frame',studio.profile) }"></i>
+            {{ item.name }}
+          </button>
+        </div>
+        <div class="camera-strip" v-if="tab !== 'view'">
+          <button v-for="v in views" :key="v.id" :disabled="!canMove" :aria-pressed="activeView===v.id" @click="applyView(v.id)">{{ v.label }}</button>
+          <button class="mobile-zoom" aria-label="放大" :disabled="!canMove" @click="viewer.zoom(0.82)"><Plus :size="17" /></button>
+          <button class="mobile-zoom" aria-label="缩小" :disabled="!canMove" @click="viewer.zoom(1.22)"><Minus :size="17" /></button>
+          <button aria-label="自动旋转" :disabled="!canMove" :aria-pressed="rotating" @click="setAutoRotate(!rotating)"><Orbit :size="17" /></button>
+          <button aria-label="复位视角" :disabled="!canMove" @click="applyView(defaultView)"><RotateCcw :size="17" /></button>
         </div>
       </section>
 
       <aside class="inspector" aria-label="预览设置">
-        <fieldset class="inspector-section">
-          <legend>模型版本</legend>
-          <label v-for="option in model.versions" :key="option.url" class="model-option" :class="{ selected: selected === option }">
-            <input
-              type="radio"
-              name="model-version"
-              :value="option.id"
-              :checked="selected === option"
-              @change="chooseVersion(option)"
-            >
-            <span class="model-icon">
-              <Box v-if="option.id === 'display'" :size="20" aria-hidden="true" />
-              <Layers3 v-else :size="20" aria-hidden="true" />
-            </span>
-            <span class="model-text"><strong>{{ option.label }}</strong><small v-if="option.description">{{ option.description }}</small></span>
-            <span class="radio-indicator" aria-hidden="true"></span>
-          </label>
-        </fieldset>
+        <nav v-if="studio" class="studio-tabs" aria-label="工作区">
+          <button v-for="item in tabs" :key="item.id" :aria-pressed="tab === item.id" @click="setTab(item.id)">
+            <component :is="item.icon" :size="16" />{{ item.name }}
+          </button>
+        </nav>
+        <template v-if="studio && tab !== 'view'">
+          <PaintEditor v-if="tab === 'paint'" :studio="studio" :key="'editor-'+studio.id" @side="applyView('drive')" />
+          <SchemeManager :studio="studio" :key="studio.id" :library="tab === 'library'" :name="model.label" />
+        </template>
+        <template v-else>
+          <fieldset class="inspector-section">
+            <legend>模型版本</legend>
+            <label v-for="option in model.versions" :key="option.url" class="model-option" :class="{ selected: selected === option }">
+              <input
+                type="radio"
+                name="model-version"
+                :value="option.id"
+                :checked="selected === option"
+                @change="chooseVersion(option)"
+              >
+              <span class="model-icon">
+                <Box v-if="option.id === 'display'" :size="20" aria-hidden="true" />
+                <Layers3 v-else :size="20" aria-hidden="true" />
+              </span>
+              <span class="model-text"><strong>{{ option.label }}</strong><small v-if="option.description">{{ option.id === 'display' && isCustom ? studio.title : option.description }}</small></span>
+              <span class="radio-indicator" aria-hidden="true"></span>
+            </label>
+          </fieldset>
 
-        <section class="inspector-section view-section">
-          <h2>预设视角</h2>
-          <div class="view-buttons">
+          <section class="inspector-section view-section">
+            <h2>预设视角</h2>
+            <div class="view-buttons">
+              <button
+                v-for="view in views"
+                :key="view.id"
+                type="button"
+                :aria-pressed="activeView === view.id"
+                :disabled="!canMove"
+                @click="applyView(view.id)"
+              >{{ view.label }}</button>
+            </div>
+          </section>
+
+          <section class="inspector-section action-section">
+            <h2>视图控制</h2>
             <button
-              v-for="view in views"
-              :key="view.id"
               type="button"
-              :aria-pressed="activeView === view.id"
+              role="switch"
+              class="auto-rotate"
+              :aria-checked="rotating"
               :disabled="!canMove"
-              @click="applyView(view.id)"
-            >{{ view.label }}</button>
-          </div>
-        </section>
-
-        <section class="inspector-section action-section">
-          <h2>视图控制</h2>
-          <button
-            type="button"
-            role="switch"
-            class="auto-rotate"
-            :aria-checked="rotating"
-            :disabled="!canMove"
-            @click="setAutoRotate(!rotating)"
-          >
-            <Orbit :size="18" aria-hidden="true" />自动旋转
-            <span class="switch-track" aria-hidden="true"><span></span></span>
-          </button>
-          <button type="button" class="reset" :disabled="!canMove" @click="applyView(defaultView)">
-            <RotateCcw :size="16" aria-hidden="true" />复位视角
-          </button>
-        </section>
+              @click="setAutoRotate(!rotating)"
+            >
+              <Orbit :size="18" aria-hidden="true" />自动旋转
+              <span class="switch-track" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" class="reset" :disabled="!canMove" @click="applyView(defaultView)">
+              <RotateCcw :size="16" aria-hidden="true" />复位视角
+            </button>
+          </section>
+        </template>
       </aside>
     </div>
   </main>

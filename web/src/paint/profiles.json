@@ -1,0 +1,14 @@
+{
+  "giant.propel.s.photo01": {
+    "frame": { "material": "Frame • factory", "mask": "bright", "base": "#48166d", "accent": "#c6c5c4", "anchor": [73, 51, 173, 50] },
+    "fork": { "material": "Fork • factory", "mask": "bright", "base": "#48166d", "anchor": [59, 44, 95, -68] },
+    "post": { "material": "Seatpost • satin", "base": "#24252a", "anchor": [55, 50, 84, -74] },
+    "rim": { "material": "Rim • carbon", "base": "#191b20", "anchor": [50, 96, 125, 0] }
+  },
+  "giant.liv.enviliv.unicorn": {
+    "frame": { "material": "EnviLiv | Pearl white + silver foil", "mask": "foil", "base": "#f0f2f7", "accent": "#878d9b", "anchor": [76, 55, 158, 51] },
+    "fork": { "material": "EnviLiv | Fork pearl", "base": "#f0f2f7", "anchor": [62, 44, 95, -67] },
+    "post": { "material": "Seatpost • satin", "base": "#2c2e34", "anchor": [54, 50, 110, -74] },
+    "rim": { "material": "SLR 2 | Carbon", "mask": "rim", "base": "#25272e", "anchor": [50, 96, 125, 0] }
+  }
+}

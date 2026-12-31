@@ -4,6 +4,7 @@ import {
   Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createPaint } from './paint/render.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -182,6 +183,7 @@ export function createViewer(container, { onInteract, onContextLoss }) {
   canvas.addEventListener('webglcontextlost', onContextLoss)
 
   const loader = new GLTFLoader()
+  let painter
   let model = null
   let bounds = null
   let partBounds = []
@@ -258,7 +260,15 @@ export function createViewer(container, { onInteract, onContextLoss }) {
   })
 
   return {
-    async load(url, onProgress) {
+    pickPaint(key, x, y) {
+      const rect = canvas.getBoundingClientRect()
+      return painter?.pick(key, camera, {
+        x: 2 * (x - rect.left) / rect.width - 1,
+        y: 1 - 2 * (y - rect.top) / rect.height,
+      })
+    },
+    applyPaint(paint) { painter?.apply(paint) },
+    async load(url, onProgress, profile) {
       const id = ++generation
       pending?.abort()
       const controller = new AbortController()
@@ -280,10 +290,12 @@ export function createViewer(container, { onInteract, onContextLoss }) {
           throw error
         }
         if (model) {
+          painter?.dispose()
           scene.remove(model)
           releaseModel(model)
         }
         model = next.model
+        painter = profile && createPaint(model, profile, () => { dirty = true })
         scene.add(model)
         bounds = new Box3().setFromObject(model)
         partBounds = []
@@ -325,6 +337,7 @@ export function createViewer(container, { onInteract, onContextLoss }) {
       renderer.setAnimationLoop(null)
       controls.dispose()
       canvas.removeEventListener('webglcontextlost', onContextLoss)
+      painter?.dispose()
       releaseModel(model)
       shadows.dispose()
       environment.dispose()

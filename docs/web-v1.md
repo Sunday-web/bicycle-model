@@ -17,7 +17,7 @@ npm --prefix web run preview
 
 ## 局域网访问
 
-当前可在同一局域网内打开 [http://192.168.15.31:4173/](http://192.168.15.31:4173/)。服务使用生产构建目录。Mac 保持联网且预览进程运行时，其他设备可访问。Wi-Fi 地址发生变化后，在项目根目录用当前地址重新启动。
+在可信的同一 Wi-Fi 网络下，可在项目根目录运行下方命令，手机打开终端显示的 Network 地址。服务使用生产构建目录。网络变化后请重新获取地址。不同地址的个人方案通过 [V2 JSON 导入导出](web-v2.md#保存与迁移)迁移。
 
 ```bash
 npm --prefix web run preview -- --host "$(ipconfig getifaddr en0)" --port 4173 --strictPort
